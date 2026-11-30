@@ -151,11 +151,6 @@ bool input(char hitsGrid[DLINA][SHIRINA], char shipsGrid[DLINA][SHIRINA]) {
 			}
 		}
 	}
-
-	while (getchar() != '\n');
-	printf("Нажмите Enter, чтобы продолжить игру.");
-	getchar();
-	return true;
 }
 
 int main()
