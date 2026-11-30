@@ -151,6 +151,11 @@ bool input(char hitsGrid[DLINA][SHIRINA], char shipsGrid[DLINA][SHIRINA]) {
 			}
 		}
 	}
+
+	while (getchar() != '\n');
+	printf("Нажмите Enter, чтобы продолжить игру.");
+	getchar();
+	return true;
 }
 
 int main()
@@ -193,8 +198,11 @@ int main()
 
 	// 1-палубные
 	shipsGrid[10][1] = 'K';
+
 	shipsGrid[4][10] = 'K';
+
 	shipsGrid[7][4] = 'K';
+
 	shipsGrid[10][10] = 'K';
 
 	printf("Поле попаданий:\n");
