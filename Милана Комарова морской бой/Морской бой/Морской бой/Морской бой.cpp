@@ -1,4 +1,4 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include <cstdio>
 #include <clocale>
 #include <windows.h>
@@ -68,7 +68,7 @@ bool input(char hitsGrid[DLINA][SHIRINA], char shipsGrid[DLINA][SHIRINA]) {
 			else if (stolb_char == 'К') stolb = 10;
 
 			if (stroka >= 1 && stroka <= 10 && stolb != -1) {
-				while (getchar() != '\n');
+				while (getchar(t) != '\n');
 				char otvet;
 				printf("Ты попал по короблю соперника? Введи 'п'(попала) или 'м'(мимо): ");
 				scanf("%c", &otvet);
