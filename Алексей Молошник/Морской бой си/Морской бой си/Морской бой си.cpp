@@ -1,7 +1,6 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <cstdio>
 #include <clocale>
-#include <cstring>
 #include <cstdlib>
 #include <windows.h>
 
@@ -299,6 +298,7 @@ bool myInput(char myGrid[DLINA][SHIRINA])
 
 int main()
 {
+    char message[100] = "";
     setlocale(LC_ALL, "Russian");
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
@@ -333,38 +333,44 @@ int main()
         do
         {
             system("cls");
+            printf("%s\n\n", message);
 
             printf("МОИ КОРАБЛИ:\n");
             printGrid(shipsGrid);
 
             printf("ПОЛЕ ПОПАДАНИЙ:\n");
             printGrid(hitsGrid);
+
             hit = enemyInput(hitsGrid);
 
-            printf("\nМОИ КОРАБЛИ:\n");
-            printGrid(shipsGrid);
-
-            printf("ПОЛЕ ПОПАДАНИЙ:\n");
-            printGrid(hitsGrid);
-
+            if (hit) {
+                strcpy(message, "ПОПАДАНИЕ!");
+            }
+            else {
+                strcpy(message, "ПРОМАХ!");
+            }
         } while (hit);
+
         bool enemyHit;
         do
         {
             system("cls");
+            printf("%s\n\n", message);
 
             printf("МОИ КОРАБЛИ:\n");
             printGrid(shipsGrid);
 
             printf("ПОЛЕ ПОПАДАНИЙ:\n");
             printGrid(hitsGrid);
+
             enemyHit = myInput(shipsGrid);
 
-            printf("\nМОИ КОРАБЛИ:\n");
-            printGrid(shipsGrid);
-
-            printf("ПОЛЕ ПОПАДАНИЙ:\n");
-            printGrid(hitsGrid);
+            if (enemyHit) {
+                strcpy(message, "ПРОТИВНИК ПОПАЛ!");
+            }
+            else {
+                strcpy(message, "ПРОТИВНИК ПРОМАХНУЛСЯ!");
+            }
         } while (enemyHit);
     }
 }
