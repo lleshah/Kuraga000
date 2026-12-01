@@ -1,7 +1,7 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <cstdio>
 #include <clocale>
-#include <cstring>
+#include <cstdlib>
 #include <windows.h>
 
 const int DLINA = 12;
@@ -227,6 +227,7 @@ bool enemyInput(char enemyGrid[DLINA][SHIRINA])
 
     scanf("%9s", stolbStr);
     stolb = getColumn(stolbStr);
+
     if (stroka < 1 || stroka > 10 || stolb < 1 || stolb > 10)
     {
         printf("Неверные координаты!\n");
@@ -245,13 +246,13 @@ bool enemyInput(char enemyGrid[DLINA][SHIRINA])
     if (strcmp(stolbStr, "Д") == 0 || strcmp(stolbStr, "д") == 0)
     {
         enemyGrid[stroka][stolb] = 'X';
-        printf("Попадание!\n");
+        printf("ПОПАДАНИЕ!\n");
         return true;
     }
     else
     {
         enemyGrid[stroka][stolb] = 'O';
-        printf("Промах!\n");
+        printf("ПРОМАХ!\n");
         return false;
     }
 }
@@ -269,20 +270,22 @@ bool myInput(char myGrid[DLINA][SHIRINA])
 
     if (stroka >= 1 && stroka <= 10 && stolb >= 1 && stolb <= 10)
     {
-        if (myGrid[stroka][stolb] == 'X' || myGrid[stroka][stolb] == 'O'){
+        if (myGrid[stroka][stolb] == 'X' || myGrid[stroka][stolb] == 'O')
+        {
             printf("В эту клетку уже стреляли!\n");
             return false;
         }
 
-        if (myGrid[stroka][stolb] == 'П'){
+        if (myGrid[stroka][stolb] == 'П')
+        {
             myGrid[stroka][stolb] = 'X';
-            printf("Противник попал в твой корабль! Его ход продолжается!\n");
+            printf("ПРОТИВНИК ПОПАЛ В КОРАБЛЬ!\n");
             return true;
         }
         else
         {
             myGrid[stroka][stolb] = 'O';
-            printf("Противник промахнулся! Теперь твой ход!\n");
+            printf("ПРОТИВНИК ПРОМАХНУЛСЯ!\n");
             return false;
         }
     }
@@ -295,6 +298,7 @@ bool myInput(char myGrid[DLINA][SHIRINA])
 
 int main()
 {
+    char message[100] = "";
     setlocale(LC_ALL, "Russian");
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
@@ -328,23 +332,45 @@ int main()
         bool hit;
         do
         {
-            hit = enemyInput(hitsGrid);
-            printf("\nПоле противника:\n");
+            system("cls");
+            printf("%s\n\n", message);
+
+            printf("МОИ КОРАБЛИ:\n");
+            printGrid(shipsGrid);
+
+            printf("ПОЛЕ ПОПАДАНИЙ:\n");
             printGrid(hitsGrid);
 
+            hit = enemyInput(hitsGrid);
+
+            if (hit) {
+                strcpy(message, "ПОПАДАНИЕ!");
+            }
+            else {
+                strcpy(message, "ПРОМАХ!");
+            }
         } while (hit);
 
         bool enemyHit;
-
         do
         {
-            enemyHit = myInput(shipsGrid);
+            system("cls");
+            printf("%s\n\n", message);
 
-            printf("\nПоле попаданий по твоим кораблям:\n");
+            printf("МОИ КОРАБЛИ:\n");
             printGrid(shipsGrid);
 
+            printf("ПОЛЕ ПОПАДАНИЙ:\n");
+            printGrid(hitsGrid);
+
+            enemyHit = myInput(shipsGrid);
+
+            if (enemyHit) {
+                strcpy(message, "ПРОТИВНИК ПОПАЛ!");
+            }
+            else {
+                strcpy(message, "ПРОТИВНИК ПРОМАХНУЛСЯ!");
+            }
         } while (enemyHit);
-        printf("\nПродолжаем!\n");
     }
-    return 0;
 }
