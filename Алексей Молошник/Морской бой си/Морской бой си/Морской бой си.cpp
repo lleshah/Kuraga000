@@ -6,31 +6,24 @@
 
 const int DLINA = 12;
 const int SHIRINA = 12;
-
 void printGrid(char grid[DLINA][SHIRINA])
 {
-    printf("  | # А Б В Г Д Е Ж З И К \n");
+    printf("     А Б В Г Д Е Ж З И К\n");
+    printf("   +---------------------+\n");
 
-    for (int i = 0; i < DLINA; i++)
+    for (int i = 1; i <= 10; i++)
     {
-        if (i >= 1 && i <= 10)
-        {
-            printf("%2d  ", i);
-        }
-        else
-        {
-            printf("    ");
-        }
+        printf("%2d | ", i);
 
-        for (int j = 0; j < SHIRINA; j++)
+        for (int j = 1; j <= 10; j++)
         {
             printf("%c ", grid[i][j]);
         }
 
-        printf("\n");
+        printf("|\n");
     }
 
-    printf("\n");
+    printf("   +---------------------+\n\n");
 }
 
 void initGrid(char grid[DLINA][SHIRINA])
@@ -41,7 +34,7 @@ void initGrid(char grid[DLINA][SHIRINA])
         {
             if (i == 0 || i == 11 || j == 0 || j == 11)
             {
-                grid[i][j] = '#';
+                grid[i][j] = ' ';
             }
             else
             {
@@ -53,11 +46,11 @@ void initGrid(char grid[DLINA][SHIRINA])
 
 void ship()
 {
-    printf("ВИДЫ КОРАБЛЕЙ И ИХ КОЛИЧЕСТВО:\n");
-    printf("П - 4\n");
-    printf("ПП - 3\n");
-    printf("ППП - 2\n");
-    printf("ПППП - 1\n\n");
+    printf("----ВИДЫ КОРАБЛЕЙ И ИХ КОЛИЧЕСТВО:\n");
+    printf("    П (однопалубный корабль)- 4\n");
+    printf("    ПП (двухпалубный корабль)- 3\n");
+    printf("    ППП (трёхпалубный корабль - 2\n");
+    printf("    ПППП (четверопалубный корабль) - 1\n\n");
 }
 
 int getColumn(char stolbStr[])
@@ -218,7 +211,7 @@ bool enemyInput(char enemyGrid[DLINA][SHIRINA])
     int stolb;
     char stolbStr[10];
 
-    printf("\nПОЛЕ ПРОТИВНИКА\n");
+    printf("\nАТАКА НА ПОЛЕ ПРОТИВНИКА\n");
     printf("Введите координаты выстрела или 0 для выхода: ");
 
     scanf("%d", &stroka);
@@ -262,8 +255,8 @@ bool myInput(char myGrid[DLINA][SHIRINA])
     int stroka;
     int stolb;
     char stolbStr[10];
-
-    printf("\nВведите координаты выстрела противника: ");
+    printf("\nАТАКА НА ВАШЕ ПОЛЕ\n");
+    printf("Введите координаты выстрела противника: ");
     scanf("%d %9s", &stroka, stolbStr);
 
     stolb = getColumn(stolbStr);
@@ -309,22 +302,21 @@ int main()
     initGrid(hitsGrid);
     initGrid(shipsGrid);
 
-    printf("ПУСТОЕ ИГРОВОЕ ПОЛЕ:\n");
+    printf("------ПУСТОЕ ИГРОВОЕ ПОЛЕ------\n\n");
     printGrid(shipsGrid);
 
     ship();
 
-    printf("НАЧИНАЕТСЯ РАССТАНОВКА КОРАБЛЕЙ!\n");
-    printf("Вводите координаты каждой палубы(корабля).\n\n");
+    printf("----НАЧИНАЕТСЯ РАССТАНОВКА КОРАБЛЕЙ!\n");
 
     locationship(shipsGrid);
 
-    printf("Все корабли успешно размещены!\n\n");
+    printf("    Все корабли успешно размещены!\n\n");
 
-    printf("Поле попаданий:\n");
+    printf("    Поле попаданий:\n");
     printGrid(hitsGrid);
 
-    printf("Поле наших кораблей:\n");
+    printf("    Поле наших кораблей:\n");
     printGrid(shipsGrid);
 
     while (true)
@@ -335,19 +327,19 @@ int main()
             system("cls");
             printf("%s\n\n", message);
 
-            printf("МОИ КОРАБЛИ:\n");
+            printf("----МОИ КОРАБЛИ:\n");
             printGrid(shipsGrid);
 
-            printf("ПОЛЕ ПОПАДАНИЙ:\n");
+            printf("----ПОЛЕ ПОПАДАНИЙ:\n");
             printGrid(hitsGrid);
 
             hit = enemyInput(hitsGrid);
 
             if (hit) {
-                strcpy(message, "ПОПАДАНИЕ!");
+                strcpy(message, "-----ПОПАДАНИЕ!-----");
             }
             else {
-                strcpy(message, "ПРОМАХ!");
+                strcpy(message, "-----ПРОМАХ!-----");
             }
         } while (hit);
 
@@ -357,19 +349,19 @@ int main()
             system("cls");
             printf("%s\n\n", message);
 
-            printf("МОИ КОРАБЛИ:\n");
+            printf("----МОИ КОРАБЛИ:\n");
             printGrid(shipsGrid);
 
-            printf("ПОЛЕ ПОПАДАНИЙ:\n");
+            printf("----ПОЛЕ ПОПАДАНИЙ:\n");
             printGrid(hitsGrid);
 
             enemyHit = myInput(shipsGrid);
 
             if (enemyHit) {
-                strcpy(message, "ПРОТИВНИК ПОПАЛ!");
+                strcpy(message, "-----ПРОТИВНИК ПОПАЛ!-----");
             }
             else {
-                strcpy(message, "ПРОТИВНИК ПРОМАХНУЛСЯ!");
+                strcpy(message, "-----ПРОТИВНИК ПРОМАХНУЛСЯ!-----");
             }
         } while (enemyHit);
     }
