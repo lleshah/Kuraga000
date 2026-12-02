@@ -91,13 +91,14 @@ bool input(char hitsGrid[DLINA][SHIRINA], char shipsGrid[DLINA][SHIRINA]) {
 
 		while (getchar() != '\n');
 
-		printf("Нажмите Enter, чтобы продолжить игру.");
+		printf("Нажмите на клавиатуре клавишу Enter, чтобы продолжить игру.");
 		getchar();
 
 		system("cls");
-		printf("Поле попаданий:\n");
+		printf("Добро пожаловать в игру!\n");
+		printf("Поле соперника и ваших попаданий:\n");
 		printGrid(hitsGrid);
-		printf("Поле наших кораблей:\n");
+		printf("Поле наших кораблей и попаданий соперника:\n\n");
 		printGrid(shipsGrid);
 	}
 
@@ -128,13 +129,14 @@ bool input(char hitsGrid[DLINA][SHIRINA], char shipsGrid[DLINA][SHIRINA]) {
 					printf("Соперник попал по твоему кораблю! Он ходит снова.\n");
 
 					while (getchar() != '\n');
-					printf("Нажмите Enter, чтобы продолжить игру.");
+					printf("Нажмите на клавиатуре клавишу Enter, чтобы продолжить игру.");
 					getchar();
 
 					system("cls");
-					printf("Поле попаданий:\n");
+					printf("Добро пожаловать в игру!\n");
+					printf("Поле ваших попаданий:\n");
 					printGrid(hitsGrid);
-					printf("Поле наших кораблей:\n");
+					printf("Поле наших кораблей и попаданий соперника:\n\n");
 					printGrid(shipsGrid);
 				}
 				else {
@@ -153,7 +155,7 @@ bool input(char hitsGrid[DLINA][SHIRINA], char shipsGrid[DLINA][SHIRINA]) {
 	}
 
 	while (getchar() != '\n');
-	printf("Нажмите Enter, чтобы продолжить игру.");
+	printf("Нажмите на клавиатуре клавишу Enter, чтобы продолжить игру.");
 	getchar();
 	return true;
 	}
@@ -203,20 +205,22 @@ bool input(char hitsGrid[DLINA][SHIRINA], char shipsGrid[DLINA][SHIRINA]) {
 
 		shipsGrid[10][10] = 'K';
 
-		printf("Поле попаданий:\n");
+		printf("Добро пожаловать в игру!\n");
+		printf("Поле ваших попаданий:\n");
 		printGrid(hitsGrid);
 
-		printf("Поле наших кораблей:\n");
+		printf("Поле наших кораблей и ударов соперника:\n");
 		printGrid(shipsGrid);
 
 		while (input(hitsGrid, shipsGrid))
 		{
 			system("cls");
 
-			printf("Поле попаданий:\n");
+			printf("Добро пожаловать в игру!\n");
+			printf("Поле ваших попаданий:\n");
 			printGrid(hitsGrid);
 
-			printf("Поле наших кораблей:\n");
+			printf("Поле наших кораблей и ударов соперника:\n");
 			printGrid(shipsGrid);
 		}
 		return 0;
